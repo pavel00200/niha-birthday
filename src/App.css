@@ -4,13 +4,19 @@
   box-sizing: border-box;
 }
 
+html, body, #root {
+  min-height: 100%;
+}
+
 body {
   background: linear-gradient(135deg, #ffd6ea, #e7d5ff, #fff1c7);
   font-family: Arial, sans-serif;
+  overflow-x: hidden;
 }
 
 .page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -108,20 +114,6 @@ input {
 .f7 { left: 88%; animation-delay: 3.5s; }
 .f8 { left: 95%; animation-delay: 5s; }
 
-@keyframes floatUp {
-  0% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateY(-115vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -141,6 +133,8 @@ input {
 .fireworkScreen {
   position: fixed;
   inset: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
   background:
     radial-gradient(circle at bottom, rgba(35, 22, 75, 0.45), transparent 45%),
     radial-gradient(circle at top, #050510, #000 70%);
@@ -175,33 +169,27 @@ input {
   position: absolute;
   bottom: 0;
   left: 50%;
-  width: 6px;
+  width: 5px;
   height: 0;
   border-radius: 50px;
   background: linear-gradient(to top, #fff, #ffe56b, #ffb347, transparent);
   transform-origin: bottom center;
-  filter:
-    drop-shadow(0 0 8px #fff)
-    drop-shadow(0 0 20px #ffd84d)
-    drop-shadow(0 0 35px #ff9f1c);
   opacity: 0;
-  animation: realFanShoot 3s ease-out infinite;
+  animation: realFanShoot 3.5s ease-out infinite;
+  will-change: height, opacity;
 }
 
 .fanFirework span::after {
   content: "";
   position: absolute;
-  top: -16px;
+  top: -12px;
   left: 50%;
-  width: 18px;
-  height: 18px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: white;
+  background: #fff;
   transform: translateX(-50%);
-  box-shadow:
-    0 0 15px #fff,
-    0 0 30px #ffe56b,
-    0 0 45px #ff9f1c;
+  box-shadow: 0 0 12px #ffe56b;
 }
 
 .fanFirework span:nth-child(1) { transform: rotate(-70deg); animation-delay: 0s; }
@@ -214,20 +202,21 @@ input {
 .fanFirework span:nth-child(8) { transform: rotate(52deg); animation-delay: .08s; }
 .fanFirework span:nth-child(9) { transform: rotate(70deg); animation-delay: 0s; }
 
-.fan1 { left: 50%; transform: scale(1.35); }
-.fan2 { left: 25%; bottom: -8%; transform: scale(1); }
-.fan3 { left: 75%; bottom: -8%; transform: scale(1); }
+.fan1 { left: 50%; transform: scale(1.15); }
+.fan2 { left: 25%; bottom: -8%; transform: scale(0.85); }
+.fan3 { left: 75%; bottom: -8%; transform: scale(0.85); }
 
 .fireworkScreen::before,
 .fireworkScreen::after {
   content: "";
   position: absolute;
-  width: 9px;
-  height: 9px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   opacity: 0;
   z-index: 4;
-  animation: skyExplosion 4s ease-out infinite;
+  animation: skyExplosion 4.5s ease-out infinite;
+  will-change: transform, opacity;
 }
 
 .fireworkScreen::before {
@@ -260,33 +249,32 @@ input {
 .finalMessage3D {
   position: relative;
   z-index: 8;
-  background: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.12);
   color: white;
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 30px;
-  padding: 35px;
+  padding: 32px;
   width: 90%;
-  max-width: 650px;
+  max-width: 620px;
   text-align: center;
-  box-shadow:
-    0 0 50px rgba(255, 223, 107, 0.25),
-    inset 0 0 20px rgba(255,255,255,0.08);
-  animation: finalReveal 7s ease forwards;
+  box-shadow: 0 0 25px rgba(255, 223, 107, 0.2);
+  animation: finalReveal 5s ease forwards;
+  will-change: transform, opacity;
 }
 
 .finalMessage3D h1 {
   color: #fff;
   text-shadow:
-    0 0 12px #fff,
-    0 0 25px #ffdf6b,
-    0 0 45px #ff4fa1;
-  font-size: 2.5rem;
+    0 0 10px #fff,
+    0 0 20px #ffdf6b,
+    0 0 32px #ff4fa1;
+  font-size: 2.4rem;
 }
 
 .finalMessage3D h2 {
   color: #ffdf6b;
-  text-shadow: 0 0 18px #ffdf6b;
+  text-shadow: 0 0 14px #ffdf6b;
 }
 
 .finalMessage3D p,
@@ -309,41 +297,26 @@ input {
 @keyframes realFanShoot {
   0% { height: 0; opacity: 0; }
   10% { opacity: 1; }
-  40% { height: 360px; opacity: 1; }
-  75% { height: 520px; opacity: .85; }
-  100% { height: 620px; opacity: 0; }
+  40% { height: 330px; opacity: 1; }
+  75% { height: 450px; opacity: .85; }
+  100% { height: 520px; opacity: 0; }
 }
 
 @keyframes skyExplosion {
-  0% {
-    opacity: 0;
-    transform: scale(0);
-    filter: blur(0);
-  }
-  15% {
-    opacity: 1;
-    transform: scale(.4);
-  }
-  55% {
-    opacity: 1;
-    transform: scale(1.8);
-    filter: blur(1px);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(3);
-    filter: blur(4px);
-  }
+  0% { opacity: 0; transform: scale(0); filter: blur(0); }
+  15% { opacity: 1; transform: scale(.4); }
+  55% { opacity: 1; transform: scale(1.5); filter: blur(1px); }
+  100% { opacity: 0; transform: scale(2.5); filter: blur(3px); }
 }
 
 @keyframes finalReveal {
   0%, 45% {
     opacity: 0;
-    transform: translateY(80px) scale(0.7);
+    transform: translateY(70px) scale(0.75);
   }
   70% {
     opacity: 1;
-    transform: translateY(0) scale(1.06);
+    transform: translateY(0) scale(1.04);
   }
   100% {
     opacity: 1;
@@ -362,6 +335,12 @@ input {
   to { background-position: 220px 320px, 330px 430px; }
 }
 
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+}
+
 @keyframes fade {
   from {
     opacity: 0;
@@ -373,17 +352,40 @@ input {
   }
 }
 
+/* Mobile friendly */
 @media (max-width: 600px) {
   .page {
-    padding: 18px;
+    padding: 16px;
+    align-items: center;
   }
 
   .card {
-    padding: 25px;
+    padding: 24px 18px;
+    border-radius: 24px;
+    max-width: 330px;
   }
 
   h1 {
-    font-size: 1.9rem;
+    font-size: 1.65rem;
+    line-height: 1.15;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  button {
+    padding: 13px 24px;
+    font-size: 0.95rem;
+  }
+
+  .floatItem {
+    font-size: 26px;
   }
 
   .gallery {
@@ -391,27 +393,80 @@ input {
   }
 
   .gallery img {
-    height: 260px;
+    height: 240px;
   }
 
-  .finalMessage3D {
-    padding: 25px;
-  }
-
-  .finalMessage3D h1 {
-    font-size: 2rem;
+  .fireworkScreen {
+    align-items: flex-start;
+    padding-top: 130px;
   }
 
   .countText {
-    font-size: 1.2rem;
+    top: 6%;
+    font-size: 1rem;
+    letter-spacing: 3px;
+  }
+
+  .finalMessage3D {
+    width: 88%;
+    max-width: 330px;
+    padding: 22px 18px;
+    border-radius: 24px;
+  }
+
+  .finalMessage3D h1 {
+    font-size: 1.55rem;
+    line-height: 1.15;
+  }
+
+  .finalMessage3D h2 {
+    font-size: 1.1rem;
+  }
+
+  .finalMessage3D p {
+    font-size: 0.86rem;
+    line-height: 1.65;
+  }
+
+  .finalMessage3D h3 {
+    font-size: 0.98rem;
   }
 
   .fan1 {
-    transform: scale(1);
+    left: 50%;
+    bottom: -9%;
+    transform: scale(0.62);
   }
 
-  .fan2,
-  .fan3 {
-    transform: scale(.75);
+  .fan2 {
+    left: 18%;
+    bottom: -10%;
+    transform: scale(0.45);
   }
-}
+
+  .fan3 {
+    left: 82%;
+    bottom: -10%;
+    transform: scale(0.45);
+  }
+
+  .fireworkScreen::before {
+    left: 24%;
+    top: 20%;
+    transform: scale(0.7);
+  }
+
+  .fireworkScreen::after {
+    left: 76%;
+    top: 18%;
+    transform: scale(0.7);
+  }
+
+  @keyframes realFanShoot {
+    0% { height: 0; opacity: 0; }
+    10% { opacity: 1; }
+    40% { height: 210px; opacity: 1; }
+    75% { height: 280px; opacity: 0.8; }
+    100% { height: 330px; opacity: 0; }
+  }
+}git add .
